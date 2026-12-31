@@ -27,7 +27,7 @@
   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
   (See COPYING.txt)
   
-  August 9, 2005 - October 18, 2005
+  August 9, 2005 - March 23, 2006
 */
 
 #include <stdio.h>
@@ -986,8 +986,7 @@ boolean setup(int argc, char * argv[])
   if (fullscreen)
     {
       screen = SDL_SetVideoMode(640, 480, 16,
-				SDL_FULLSCREEN | SDL_SWSURFACE |
-				SDL_ANYFORMAT);
+				SDL_FULLSCREEN | SDL_SWSURFACE);
       
       if (screen == NULL)
 	{
@@ -999,7 +998,7 @@ boolean setup(int argc, char * argv[])
 
   if (fullscreen == FALSE)
     {
-      screen = SDL_SetVideoMode(640, 480, 16, SDL_SWSURFACE | SDL_ANYFORMAT);
+      screen = SDL_SetVideoMode(640, 480, 16, SDL_SWSURFACE);
       
       if (screen == NULL)
 	{
@@ -1053,6 +1052,8 @@ boolean setup(int argc, char * argv[])
 
   /* Try to load prefs and data: */
 
+printf("here 1\n"); fflush(stdout);
+
   home = getenv("HOME");
   if (home != NULL)
   {
@@ -1087,7 +1088,7 @@ boolean setup(int argc, char * argv[])
       
       fclose(fi);
     }
-    free(home);
+    /* free(home); */
   }
 
   
@@ -1116,7 +1117,7 @@ void do_shutdown(void)
       }
       fclose(fi);
     }
-    free(home);
+    /* free(home); */
   }
 
   
@@ -1287,7 +1288,6 @@ int huge_explosion(void)
   SDL_Surface * tmp_surf;
   SDL_Rect src, dest;
   Uint32 prev_time, cur_time;
-  Uint32 amask;
   Uint8 grey;
   int cmd;
   SDL_Event event;
@@ -1295,16 +1295,12 @@ int huge_explosion(void)
 
   SDL_Flip(screen);
 
-  amask = ~(screen->format->Rmask |
-	    screen->format->Gmask |
-	    screen->format->Bmask);
-  
   tmp_surf = SDL_CreateRGBSurface(SDL_SWSURFACE, 640, 480,
 				  screen->format->BitsPerPixel,
 				  screen->format->Rmask,
 				  screen->format->Gmask,
 				  screen->format->Bmask,
-				  amask);
+				  0x0);
   
   
   if (tmp_surf == NULL)

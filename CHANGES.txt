@@ -1,3 +1,25 @@
+CHANGES.txt
+Changelog for Teeter Torture
+
+Bill Kendrick
+bill@newbreedsoftware.com
+http://www.newbreedsoftware.com/teetertorture/
+
+2006-03-24
+----------
+* Changed SDL_SetVideoMode() call to better support WinDib driver on Windows.
+  (Removed "SDL_ANYFORMAT" flags.)
+  Torsten Giebl <wizard@syntheticsw.com>
+
+* Improved Makefile
+  Torsten Giebl <wizard@syntheticsw.com>
+
+* Fixed SDL_CreateRGBSurface() call to work properly on DirectX and WinDIB.
+  Torsten Giebl <wizard@syntheticsw.com>
+
+
+2005-10-18
+----------
 * Added title, instructions and high score screens
 * High scores stored in ~/.teetertorturerc
 * Added remaining level background colors
